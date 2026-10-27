@@ -22,10 +22,14 @@ who generated the blockchain-RPC alert in your own SOC.
 import sys
 import requests
 
-# Public Polygon RPC endpoint. If one is rate-limited, try another.
+# Public Polygon RPC endpoints, tried in order. Since late October 2026 several
+# public providers refuse calls to this contract (dRPC, both Tenderly gateways,
+# PublicNode) and polygon-rpc.com is gone. All three below answered on
+# 26 November 2026. If they stop too, use a node or provider account of your own.
 RPC_ENDPOINTS = [
-    "https://polygon-rpc.com",
-    "https://polygon.drpc.org",
+    "https://1rpc.io/matic",
+    "https://polygon.api.onfinality.io/public",
+    "https://rpc-mainnet.matic.quiknode.pro",
 ]
 
 CONTRACT = "0xA3a603F8a454a9c905b4c579Bb72628F7C15C2A0"
